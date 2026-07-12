@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZARA United States | New Collection Online</title>
+  
+  <!-- Font Integrations -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Zara uses stark clean grotesque sans-serif fonts, we will use Inter and Arial fallbacks -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'Arial', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Snap Scroll Container settings */
+    .snap-container {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+      height: 100vh;
+      width: 100%;
+      scrollbar-width: none; /* Hide standard scrollbar */
+    }
+    .snap-container::-webkit-scrollbar {
+      display: none; /* Hide Chrome scrollbar */
+    }
+    .snap-slide {
+      scroll-snap-align: start;
+      height: 100vh;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Standard Zara Upper Case tracking */
+    .zara-tracking {
+      letter-spacing: 0.12em;
+    }
+    .zara-tracking-wide {
+      letter-spacing: 0.2em;
+    }
+
+    /* Custom Transitions */
+    .transition-drawer {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .transition-fade {
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Custom scrollbars inside specific subdrawers */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #e2e2e2;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-white text-black font-sans overflow-hidden select-none">
+
+  <!-- ==================== HEADER (MINIMAL, TRANSPARENT STICKY) ==================== -->
+  <header class="fixed top-0 left-0 w-full z-40 bg-transparent py-6 px-6 md:px-12 flex justify-between items-start">
+    
+    <!-- Menu Hamburger & Logo Left Block -->
+    <div class="flex items-start space-x-12">
+      <!-- Hamburger Icon -->
+      <button onclick="openMenu()" class="text-black hover:text-neutral-500 transition-colors focus:outline-none flex flex-col justify-between h-4 w-7 mt-3.5 cursor-pointer">
+        <span class="h-[1.5px] w-full bg-black"></span>
+        <span class="h-[1.5px] w-full bg-black"></span>
+        <span class="h-[1.5px] w-full bg-black"></span>
+      </button>
+
+      <!-- Iconic Typographic ZARA SVG Logo (Overlapping vectors) -->
+      <a href="#" class="block w-[180px] md:w-[240px] text-black">
+        <svg viewBox="0 0 1000 420.62616" class="w-full h-auto fill-current" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 948.70844,408.17918 800.55135,0.26917 800.44926,0 h -2.9238 L 767.01598,83.824495 711.47332,236.42759 711.34335,236.307 c -19.25059,-16.9858 -46.40932,-27.60425 -80.61297,-31.55833 l -10.43282,-1.07669 10.34927,-1.32731 c 56.40588,-10.1358 94.32228,-45.75958 94.32228,-88.67892 0,-58.856285 -55.35702,-99.93781 -134.65197,-99.93781 H 425.33207 v 2.97948 h 47.94081 V 320.82757 L 356.8412,0.26917 356.73911,0 h -2.9238 l -30.50948,83.824495 -117.67544,323.305835 -0.724,0.0835 c -2.01137,0.24783 -4.00048,0.44553 -5.96824,0.59404 -2.96091,0.23205 -5.90325,0.37128 -8.85489,0.37128 H 71.182603 L 297.19596,16.70733 l 1.68,-2.94235 H 22.452825 v 121.10048 h 2.933069 C 25.905678,75.879222 60.25785,16.70735 136.15564,16.70735 h 91.56557 L 0,411.11225 H 306.78411 V 295.08897 h -2.93307 c -0.39911,51.41223 -29.54416,100.24411 -92.92071,111.27096 l -2.01417,0.34342 48.26569,-132.66565 h 135.20889 l 48.72049,134.14148 h -48.06149 v 2.93307 h 188.6353 v -2.93307 h -48.26568 v -202.3446 h 55.69116 c 56.67506,0 89.18014,25.32091 89.18014,69.44689 v 35.89296 c 0,3.95408 0.26918,9.73667 0.5662,14.57253 v 0.17635 l -29.93401,82.2373 h -39.10449 v 2.93308 h 80.94712 v -2.93308 h -38.6868 l 27.26083,-74.88606 c 0.0557,0.72398 0.0835,1.16023 0.0835,1.16023 l 0.75183,6.74791 0.72399,4.46457 c 4.54811,27.61356 15.11088,47.91299 31.38198,60.33212 l 2.33903,1.69858 c 12.36344,8.595 27.72491,12.94819 45.68532,12.94819 23.78941,0 39.65212,-5.93111 52.74882,-19.89102 l -1.71713,-1.61505 c -12.06643,11.13824 -22.19294,15.64922 -34.88125,15.64922 -21.61746,0 -32.93204,-26.22126 -32.93204,-52.08052 v -50.28914 c 0.11505,-12.47854 -1.83874,-24.88931 -5.78261,-36.72833 l -0.53835,-1.55935 v -0.0557 h 98.89825 l 48.72049,134.14148 h -48.06148 v 2.93307 H 1000 v -2.93307 z M 258.25854,271.10463 324.86519,88.112716 391.32332,271.10463 Z M 533.4472,202.89223 V 16.70735 h 42.51092 c 56.78644,0 86.76686,33.758133 86.76686,97.5895 0,67.88755 -17.20858,88.59538 -73.61446,88.59538 z m 202.60449,68.2124 -0.28773,-0.72398 C 731.369,259.67681 724.971,249.91043 716.91249,241.60687 l -2.78456,-2.78455 -0.29702,-0.27846 54.7073,-150.431144 66.45813,182.991914 z" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Utilities Right Block -->
+    <div class="flex items-center space-x-8 text-[11px] font-medium uppercase tracking-[0.15em]">
+      <!-- Search text trigger -->
+      <button onclick="openSearch()" class="hover:border-b border-black pb-0.5 focus:outline-none transition-colors hidden md:block cursor-pointer">
+        SEARCH
+      </button>
+
+      <a href="#" class="hover:border-b border-black pb-0.5 transition-colors hidden sm:block">LOG IN</a>
+      <a href="#" class="hover:border-b border-black pb-0.5 transition-colors">HELP</a>
+      
+      <!-- Shopping Bag trigger -->
+      <button onclick="openBag()" class="hover:border-b border-black pb-0.5 focus:outline-none transition-colors relative cursor-pointer">
+        BAG <span id="bag-count" class="font-bold ml-0.5">(0)</span>
+      </button>
+    </div>
+  </header>
+
+
+  <!-- ==================== MAIN SNAP-SCROLL CONTAINER (THE SLIDES) ==================== -->
+  <div class="snap-container" id="snap-container">
+    
+    <!-- Slide 1: WOMAN -->
+    <section class="snap-slide">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1920&q=80" alt="ZARA Woman" class="w-full h-full object-cover object-top">
+      </div>
+      <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-white z-10 px-6">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">WOMAN</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+          <button onclick="openShopTheLook('woman')" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
+          <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">NEW IN</a>
+          <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">COATS & JACKETS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: MAN -->
+    <section class="snap-slide">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1920&q=80" alt="ZARA Man" class="w-full h-full object-cover">
+      </div>
+      <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-white z-10 px-6">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">MAN</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+          <button onclick="openShopTheLook('man')" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
+          <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">NEW IN</a>
+          <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">LINEN SUITS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: BEAUTY -->
+    <section class="snap-slide">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1920&q=80" alt="ZARA Beauty" class="w-full h-full object-cover">
+      </div>
+      <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-white z-10 px-6">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">BEAUTY</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+          <button onclick="openShopTheLook('beauty')" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
+          <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">FRAGRANCES</a>
+          <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">THE EYE COLLECTIVE</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: KIDS -->
+    <section class="snap-slide">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=1920&q=80" alt="ZARA Kids" class="w-full h-full object-cover">
+      </div>
+      <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-white z-10 px-6">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">KIDS</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+          <button onclick="openShopTheLook('kids')" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
+          <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">GIRL</a>
+          <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">BOY</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: ZARA HOME -->
+    <section class="snap-slide">
+      <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1920&q=80" alt="ZARA Home" class="w-full h-full object-cover">
+      </div>
+      <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-black z-10 px-6">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">ZARA HOME</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+          <button onclick="openShopTheLook('home')" class="border-b border-black hover:text-neutral-600 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
+          <a href="#" class="border-b border-black hover:text-neutral-600 transition-colors pb-0.5">NEW IN</a>
+          <a href="#" class="border-b border-black hover:text-neutral-600 transition-colors pb-0.5">FURNITURE</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+  <!-- ==================== LEFT NAVIGATION DRAWER (MULTIPLE LEVEL SIDEBAR) ==================== -->
+  <div class="fixed inset-0 z-50 bg-black/40 pointer-events-none opacity-0 transition-opacity duration-500" id="menu-overlay" onclick="closeMenu()"></div>
+  
+  <div class="fixed top-0 left-0 h-full w-full max-w-sm md:max-w-md bg-white text-black z-50 -translate-x-full transition-drawer p-10 flex flex-col justify-between" id="menu-drawer">
+    
+    <!-- Top Close trigger -->
+    <div class="flex justify-between items-center border-b border-neutral-100 pb-4 mb-8">
+      <div class="text-[9px] uppercase tracking-widest text-neutral-400 font-semibold">MENUS COLLECTIVE</div>
+      <button onclick="closeMenu()" class="text-black hover:text-neutral-500 transition-colors focus:outline-none cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Active Navigation List -->
+    <div class="flex-grow overflow-y-auto pr-2 custom-scroll">
+      
+      <!-- Level 1 Menu -->
+      <nav id="menu-level-1" class="space-y-6 text-xl font-light uppercase tracking-[0.12em]">
+        <button onclick="openSubmenu('menu-sub-woman')" class="w-full text-left flex justify-between items-center hover:text-neutral-600 cursor-pointer">
+          <span>WOMAN</span>
+          <span class="text-xs text-neutral-400 font-serif">&rarr;</span>
+        </button>
+        <button onclick="openSubmenu('menu-sub-man')" class="w-full text-left flex justify-between items-center hover:text-neutral-600 cursor-pointer">
+          <span>MAN</span>
+          <span class="text-xs text-neutral-400 font-serif">&rarr;</span>
+        </button>
+        <button onclick="openSubmenu('menu-sub-kids')" class="w-full text-left flex justify-between items-center hover:text-neutral-600 cursor-pointer">
+          <span>KIDS</span>
+          <span class="text-xs text-neutral-400 font-serif">&rarr;</span>
+        </button>
+        <a href="#" class="block hover:text-neutral-600">BEAUTY</a>
+        <a href="#" class="block hover:text-neutral-600">ZARA HOME</a>
+        <a href="#" class="block hover:text-neutral-600 text-red-600 font-medium">SALE</a>
+      </nav>
+
+      <!-- Level 2 Submenus (Hidden by default, slide or fade in) -->
+      
+      <!-- Submenu Woman -->
+      <div id="menu-sub-woman" class="hidden space-y-6 text-left">
+        <button onclick="backToMainMenu()" class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold mb-4 inline-flex items-center cursor-pointer">
+          &larr; MAIN MENU
+        </button>
+        <h4 class="text-2xl font-normal uppercase tracking-widest mb-6 border-b pb-2 border-neutral-100">WOMAN</h4>
+        <div class="space-y-4 text-sm font-light tracking-wider uppercase text-neutral-700">
+          <a href="#" class="block hover:text-black">NEW IN</a>
+          <a href="#" class="block hover:text-black">BASICS & ESSENTIALS</a>
+          <a href="#" class="block hover:text-black font-semibold text-black">THE EDITION COLLECTION</a>
+          <a href="#" class="block hover:text-black">DRESSES</a>
+          <a href="#" class="block hover:text-black">BLAZERS & SUITS</a>
+          <a href="#" class="block hover:text-black">SHOES & ACCESSORIES</a>
+        </div>
+      </div>
+
+      <!-- Submenu Man -->
+      <div id="menu-sub-man" class="hidden space-y-6 text-left">
+        <button onclick="backToMainMenu()" class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold mb-4 inline-flex items-center cursor-pointer">
+          &larr; MAIN MENU
+        </button>
+        <h4 class="text-2xl font-normal uppercase tracking-widest mb-6 border-b pb-2 border-neutral-100">MAN</h4>
+        <div class="space-y-4 text-sm font-light tracking-wider uppercase text-neutral-700">
+          <a href="#" class="block hover:text-black">NEW IN</a>
+          <a href="#" class="block hover:text-black">LINEN SPECIALS</a>
+          <a href="#" class="block hover:text-black">SUITS & BLAZERS</a>
+          <a href="#" class="block hover:text-black">DENIM EDITION</a>
+          <a href="#" class="block hover:text-black">FOOTWEAR</a>
+        </div>
+      </div>
+
+      <!-- Submenu Kids -->
+      <div id="menu-sub-kids" class="hidden space-y-6 text-left">
+        <button onclick="backToMainMenu()" class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold mb-4 inline-flex items-center cursor-pointer">
+          &larr; MAIN MENU
+        </button>
+        <h4 class="text-2xl font-normal uppercase tracking-widest mb-6 border-b pb-2 border-neutral-100">KIDS</h4>
+        <div class="space-y-4 text-sm font-light tracking-wider uppercase text-neutral-700">
+          <a href="#" class="block hover:text-black">NEW IN</a>
+          <a href="#" class="block hover:text-black">GIRL (6-14 YEARS)</a>
+          <a href="#" class="block hover:text-black">BOY (6-14 YEARS)</a>
+          <a href="#" class="block hover:text-black">BABY GIRL</a>
+          <a href="#" class="block hover:text-black">BABY BOY</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom links of sidebar -->
+    <div class="border-t border-neutral-100 pt-6 text-[10px] font-medium uppercase tracking-[0.18em] space-y-4">
+      <a href="#" class="block hover:text-neutral-500">+INFO</a>
+      <a href="#" class="block hover:text-neutral-500">JOIN LIFE (SUSTAINABILITY)</a>
+      <p class="text-neutral-400 tracking-normal text-[9px] font-normal pt-2">&copy; 2026 ZARA CO. ALL RIGHTS RESERVED.</p>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== FULL PAGE SEARCH OVERLAY ==================== -->
+  <div class="fixed inset-0 z-50 bg-white text-black -translate-y-full transition-drawer p-10 flex flex-col justify-between" id="search-overlay">
+    
+    <div>
+      <!-- Top header line of search -->
+      <div class="flex justify-between items-center border-b border-neutral-100 pb-4 mb-12">
+        <div class="text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">SEARCH CONSOLE</div>
+        <button onclick="closeSearch()" class="text-black hover:text-neutral-500 transition-colors focus:outline-none cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Main massive input field -->
+      <div class="max-w-4xl mx-auto">
+        <input type="text" id="search-input" oninput="handleSearchType()" placeholder="ENTER SEARCH TERM..." class="w-full text-3xl md:text-5xl font-extralight tracking-widest uppercase border-b border-black/20 focus:border-black focus:outline-none pb-4 placeholder-neutral-200">
+        
+        <!-- Search suggestions & trends grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 text-left" id="search-trending">
+          <div>
+            <h5 class="text-[10px] uppercase tracking-widest text-neutral-400 font-bold mb-4">Trending Searches</h5>
+            <ul class="space-y-3 text-xs uppercase tracking-widest font-medium text-neutral-600">
+              <li><button onclick="triggerSearchSelect('LINEN DRESS')" class="hover:text-black cursor-pointer">LINEN DRESS</button></li>
+              <li><button onclick="triggerSearchSelect('OVERSIZED BLAZER')" class="hover:text-black cursor-pointer">OVERSIZED BLAZER</button></li>
+              <li><button onclick="triggerSearchSelect('SILK SHIRT')" class="hover:text-black cursor-pointer">SILK SHIRT</button></li>
+              <li><button onclick="triggerSearchSelect('LEATHER SANDALS')" class="hover:text-black cursor-pointer">LEATHER SANDALS</button></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-[10px] uppercase tracking-widest text-neutral-400 font-bold mb-4">Trending Collections</h5>
+            <ul class="space-y-3 text-xs uppercase tracking-widest font-medium text-neutral-600">
+              <li><a href="#" class="hover:text-black">ZARA BEAUTY SPECIALS</a></li>
+              <li><a href="#" class="hover:text-black">STUDIO CAPSULE 2026</a></li>
+              <li><a href="#" class="hover:text-black">THE BASICS EDITION</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Dynamic suggestions output -->
+        <div class="hidden text-left mt-12 space-y-6" id="search-results">
+          <h5 class="text-[10px] uppercase tracking-widest text-neutral-400 font-bold">Suggested Items</h5>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="search-results-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-[10px] text-neutral-400 uppercase tracking-widest">
+      Zara Search Engine. Safe, Secure, Fast.
+    </div>
+
+  </div>
+
+
+  <!-- ==================== PERSISTENT SHOPPING BAG (RIGHT SLIDER) ==================== -->
+  <div class="fixed inset-0 z-40 bg-black/40 pointer-events-none opacity-0 transition-opacity duration-500" id="bag-overlay" onclick="closeBag()"></div>
+  
+  <div class="fixed top-0 right-0 h-full w-full max-w-md bg-white text-black z-50 translate-x-full transition-drawer p-8 flex flex-col justify-between" id="bag-drawer">
+    
+    <div>
+      <div class="flex justify-between items-center border-b border-neutral-100 pb-6 mb-6">
+        <h4 class="text-lg font-normal uppercase tracking-widest">YOUR SHOPPING BAG</h4>
+        <button onclick="closeBag()" class="text-black hover:text-neutral-500 transition-colors focus:outline-none cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Bag list -->
+      <div id="bag-items" class="space-y-6 max-h-[60vh] overflow-y-auto pr-2 custom-scroll">
+        <div id="empty-bag-message" class="text-center py-20 text-neutral-400 text-xs tracking-widest uppercase">
+          Your shopping bag is empty.<br>
+          <button onclick="closeBag()" class="text-black underline mt-4 tracking-widest font-semibold text-[10px] cursor-pointer">CONTINUE SHOPPING</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout section -->
+    <div class="border-t border-neutral-100 pt-6 mt-6 space-y-4">
+      <div class="flex justify-between items-baseline font-medium text-sm tracking-widest uppercase">
+        <span>Subtotal</span>
+        <span id="bag-subtotal">0.00 USD</span>
+      </div>
+      <p class="text-[9px] text-neutral-400 leading-relaxed font-light uppercase tracking-wider">
+        Duties and taxes calculated at checkout. Free shipping on orders over $50.00.
+      </p>
+      
+      <button onclick="checkout()" class="w-full py-4 bg-black text-white text-[11px] uppercase tracking-widest font-bold hover:bg-neutral-800 transition-colors duration-500 focus:outline-none cursor-pointer">
+        PROCEED TO CHECKOUT
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== SHOP THE LOOK DRAWER (BOTTOM EXPANDER) ==================== -->
+  <div class="fixed inset-0 z-40 bg-black/40 pointer-events-none opacity-0 transition-opacity duration-500" id="look-overlay" onclick="closeShopTheLook()"></div>
+  
+  <div class="fixed bottom-0 left-0 w-full bg-white text-black z-50 translate-y-full transition-drawer p-6 md:p-10 shadow-2xl flex flex-col justify-between max-h-[60vh]" id="look-drawer">
+    
+    <div>
+      <div class="flex justify-between items-center border-b border-neutral-100 pb-4 mb-6">
+        <div class="flex flex-col items-start">
+          <span class="text-[9px] uppercase tracking-widest text-neutral-400 font-semibold" id="look-sub">WOMAN</span>
+          <h4 class="text-sm font-semibold uppercase tracking-widest" id="look-title">SHOP THE LOOK PRODUCTS</h4>
+        </div>
+        <button onclick="closeShopTheLook()" class="text-black hover:text-neutral-500 transition-colors focus:outline-none cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-y-auto max-h-[35vh] pr-2 custom-scroll" id="look-products-container">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+
+    <div class="text-center text-[9px] text-neutral-400 uppercase tracking-widest pt-4 border-t border-neutral-100 mt-4">
+      Select size and click Add to Bag to complete your look.
+    </div>
+
+  </div>
+
+
+  <!-- ==================== DYNAMIC DATA & INTERACTIVE LOGIC ==================== -->
+  <script>
+    // State management
+    let bag = [];
+
+    const productsDb = {
+      woman: [
+        { id: "w-coat", title: "OVERSIZED WOOL TRENCH COAT", price: 199.00, img: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=300&q=80" },
+        { id: "w-dress", title: "ASYMMETRIC SILK MIDI DRESS", price: 129.00, img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80" }
+      ],
+      man: [
+        { id: "m-blazer", title: "STRUCTURED LINEN BLAZER", price: 149.00, img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=300&q=80" },
+        { id: "m-trousers", title: "RELAXED LINEN TROUSERS", price: 79.90, img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=300&q=80" }
+      ],
+      beauty: [
+        { id: "b-perfume", title: "NUIT DE CRISTAL EAU DE PARFUM", price: 49.90, img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=300&q=80" }
+      ],
+      kids: [
+        { id: "k-jumper", title: "STRIPED COTON KNIT JUMPER", price: 39.90, img: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=300&q=80" }
+      ],
+      home: [
+        { id: "h-vase", title: "ORGANIC CERAMIC ABSTRACT VASE", price: 69.90, img: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=300&q=80" }
+      ]
+    };
+
+    // Sidebar drawer controllers
+    function openMenu() {
+      document.getElementById('menu-overlay').classList.add('opacity-100', 'pointer-events-auto');
+      document.getElementById('menu-drawer').classList.remove('-translate-x-full');
+    }
+
+    function closeMenu() {
+      document.getElementById('menu-overlay').classList.remove('opacity-100', 'pointer-events-auto');
+      document.getElementById('menu-drawer').classList.add('-translate-x-full');
+      setTimeout(backToMainMenu, 500); // Reset submenus on close
+    }
+
+    function openSubmenu(subId) {
+      document.getElementById('menu-level-1').classList.add('hidden');
+      document.getElementById(subId).classList.remove('hidden');
+    }
+
+    function backToMainMenu() {
+      document.getElementById('menu-level-1').classList.remove('hidden');
+      document.getElementById('menu-sub-woman').classList.add('hidden');
+      document.getElementById('menu-sub-man').classList.add('hidden');
+      document.getElementById('menu-sub-kids').classList.add('hidden');
+    }
+
+    // Search drawer controllers
+    function openSearch() {
+      document.getElementById('search-overlay').classList.remove('-translate-y-full');
+      document.getElementById('search-input').focus();
+    }
+
+    function closeSearch() {
+      document.getElementById('search-overlay').classList.add('-translate-y-full');
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-results').classList.add('hidden');
+      document.getElementById('search-trending').classList.remove('hidden');
+    }
+
+    function handleSearchType() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const trending = document.getElementById('search-trending');
+      const results = document.getElementById('search-results');
+      const grid = document.getElementById('search-results-grid');
+
+      if (q.length > 0) {
+        trending.classList.add('hidden');
+        results.classList.remove('hidden');
+
+        // Compile matches from Database
+        let matches = [];
+        Object.keys(productsDb).forEach(cat => {
+          productsDb[cat].forEach(p => {
+            if (p.title.toLowerCase().includes(q)) {
+              matches.push(p);
+            }
+          });
+        });
+
+        if (matches.length > 0) {
+          let html = '';
+          matches.forEach(p => {
+            html += `
+              <div class="flex gap-4 items-center bg-neutral-50 p-2 rounded-xs">
+                <img src="${p.img}" alt="${p.title}" class="w-10 h-14 object-cover">
+                <div class="flex-grow">
+                  <h6 class="text-[10px] uppercase font-bold tracking-wider">${p.title}</h6>
+                  <span class="text-[10px] text-neutral-400 mt-1 block">${p.price.toFixed(2)} USD</span>
+                </div>
+                <button onclick="closeSearch(); openShopTheLookForSingle('${p.id}');" class="text-[9px] uppercase tracking-widest font-bold border-b border-black pb-0.5 cursor-pointer">VIEW</button>
+              </div>
+            `;
+          });
+          grid.innerHTML = html;
+        } else {
+          grid.innerHTML = `<p class="text-neutral-400 text-xs tracking-widest uppercase">No items found matching "${q}"</p>`;
+        }
+      } else {
+        trending.classList.remove('hidden');
+        results.classList.add('hidden');
+      }
+    }
+
+    function triggerSearchSelect(term) {
+      document.getElementById('search-input').value = term;
+      handleSearchType();
+    }
+
+    // Shop the Look bottom drawer
+    function openShopTheLook(categoryId) {
+      const products = productsDb[categoryId];
+      if (!products) return;
+
+      document.getElementById('look-sub').innerText = categoryId;
+      document.getElementById('look-title').innerText = `SHOP THE LOOK FOR ${categoryId}`;
+
+      let html = '';
+      products.forEach(p => {
+        html += `
+          <div class="flex gap-4 items-center border border-neutral-100 p-4 rounded-xs">
+            <div class="w-16 h-20 bg-neutral-100 flex-shrink-0">
+              <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-grow text-left space-y-1">
+              <h5 class="text-[10px] uppercase tracking-wider font-semibold leading-normal">${p.title}</h5>
+              <span class="text-[10px] text-neutral-500 font-medium block">${p.price.toFixed(2)} USD</span>
+              
+              <!-- Size picker -->
+              <div class="flex gap-2.5 pt-1.5 text-[9px] font-bold text-neutral-400">
+                <button class="hover:text-black" onclick="selectSize(this)">S</button>
+                <button class="hover:text-black" onclick="selectSize(this)">M</button>
+                <button class="hover:text-black text-black" onclick="selectSize(this)">L</button>
+                <button class="hover:text-black" onclick="selectSize(this)">XL</button>
+              </div>
+            </div>
+            <button onclick="addToBag('${p.title}', ${p.price}, '${p.img}')" class="text-[9px] uppercase tracking-widest font-bold bg-black text-white px-3 py-2 hover:bg-neutral-800 transition-all rounded-xs cursor-pointer">
+              ADD
+            </button>
+          </div>
+        `;
+      });
+
+      document.getElementById('look-products-container').innerHTML = html;
+
+      document.getElementById('look-overlay').classList.add('opacity-100', 'pointer-events-auto');
+      document.getElementById('look-drawer').classList.remove('translate-y-full');
+    }
+
+    function openShopTheLookForSingle(productId) {
+      // Find the item in our small DB
+      let product = null;
+      let catName = '';
+      Object.keys(productsDb).forEach(cat => {
+        const found = productsDb[cat].find(p => p.id === productId);
+        if (found) {
+          product = found;
+          catName = cat;
+        }
+      });
+
+      if (!product) return;
+
+      document.getElementById('look-sub').innerText = catName;
+      document.getElementById('look-title').innerText = `PRODUCT DETAILS`;
+
+      document.getElementById('look-products-container').innerHTML = `
+        <div class="flex gap-4 items-center border border-neutral-100 p-4 rounded-xs col-span-3 max-w-md mx-auto w-full">
+          <div class="w-20 h-28 bg-neutral-100 flex-shrink-0">
+            <img src="${product.img}" alt="${product.title}" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-grow text-left space-y-1">
+            <h5 class="text-[11px] uppercase tracking-wider font-semibold leading-normal">${product.title}</h5>
+            <span class="text-[11px] text-neutral-500 font-medium block">${product.price.toFixed(2)} USD</span>
+            
+            <div class="flex gap-2.5 pt-2 text-[10px] font-bold text-neutral-400">
+              <button class="hover:text-black" onclick="selectSize(this)">S</button>
+              <button class="hover:text-black" onclick="selectSize(this)">M</button>
+              <button class="hover:text-black text-black" onclick="selectSize(this)">L</button>
+              <button class="hover:text-black" onclick="selectSize(this)">XL</button>
+            </div>
+          </div>
+          <button onclick="addToBag('${product.title}', ${product.price}, '${product.img}')" class="text-[10px] uppercase tracking-widest font-bold bg-black text-white px-4 py-2.5 hover:bg-neutral-800 transition-all rounded-xs cursor-pointer">
+            ADD TO BAG
+          </button>
+        </div>
+      `;
+
+      document.getElementById('look-overlay').classList.add('opacity-100', 'pointer-events-auto');
+      document.getElementById('look-drawer').classList.remove('translate-y-full');
+    }
+
+    function selectSize(btn) {
+      // Clear sibling bold class
+      const siblings = btn.parentNode.children;
+      for (let s of siblings) {
+        s.classList.remove('text-black');
+      }
+      btn.classList.add('text-black');
+    }
+
+    function closeShopTheLook() {
+      document.getElementById('look-overlay').classList.remove('opacity-100', 'pointer-events-auto');
+      document.getElementById('look-drawer').classList.add('translate-y-full');
+    }
+
+    // Shopping Bag Ops
+    function openBag() {
+      document.getElementById('bag-overlay').classList.add('opacity-100', 'pointer-events-auto');
+      document.getElementById('bag-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeBag() {
+      document.getElementById('bag-overlay').classList.remove('opacity-100', 'pointer-events-auto');
+      document.getElementById('bag-drawer').classList.add('translate-x-full');
+    }
+
+    function addToBag(title, price, img) {
+      const existing = bag.find(item => item.title === title);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        bag.push({ title, price, img, quantity: 1 });
+      }
+      
+      updateBagUi();
+      closeShopTheLook();
+      
+      // Doherty Pulse Feedback
+      const countEl = document.getElementById('bag-count');
+      countEl.classList.remove('counter-pulse');
+      void countEl.offsetWidth; // Trigger reflow
+      countEl.classList.add('counter-pulse');
+
+      setTimeout(openBag, 400); // Smoothly show the added bag
+    }
+
+    function removeFromBag(title) {
+      bag = bag.filter(item => item.title !== title);
+      updateBagUi();
+    }
+
+    function changeQuantity(title, delta) {
+      const item = bag.find(i => i.title === title);
+      if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          removeFromBag(title);
+        } else {
+          updateBagUi();
+        }
+      }
+    }
+
+    function updateBagUi() {
+      const container = document.getElementById('bag-items');
+      const subtotalEl = document.getElementById('bag-subtotal');
+      const countEl = document.getElementById('bag-count');
+
+      const totalCount = bag.reduce((acc, item) => acc + item.quantity, 0);
+      countEl.innerText = `(${totalCount})`;
+
+      if (bag.length === 0) {
+        container.innerHTML = `
+          <div id="empty-bag-message" class="text-center py-20 text-neutral-400 text-xs tracking-widest uppercase">
+            Your shopping bag is empty.<br>
+            <button onclick="closeBag()" class="text-black underline mt-4 tracking-widest font-semibold text-[10px] cursor-pointer">CONTINUE SHOPPING</button>
+          </div>
+        `;
+        subtotalEl.innerText = '0.00 USD';
+        return;
+      }
+
+      let subtotal = 0;
+      let html = '<div class="space-y-6">';
+
+      bag.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+
+        html += `
+          <div class="flex gap-4 items-center border-b border-neutral-100 pb-4 text-left">
+            <div class="w-14 h-20 bg-neutral-100 overflow-hidden flex-shrink-0">
+              <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-grow">
+              <h5 class="text-[10px] uppercase tracking-wider font-semibold leading-snug">${item.title}</h5>
+              <span class="text-[10px] text-neutral-500 mt-1 block">${item.price.toFixed(2)} USD</span>
+              
+              <div class="flex items-center space-x-3 mt-2 text-[10px] font-bold text-neutral-400">
+                <button onclick="changeQuantity('${item.title}', -1)" class="hover:text-black focus:outline-none cursor-pointer">-</button>
+                <span class="text-black">${item.quantity}</span>
+                <button onclick="changeQuantity('${item.title}', 1)" class="hover:text-black focus:outline-none cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="text-right flex flex-col justify-between h-20">
+              <button onclick="removeFromBag('${item.title}')" class="text-[8px] text-red-500 uppercase tracking-widest hover:text-red-700 focus:outline-none cursor-pointer">REMOVE</button>
+              <span class="text-xs font-semibold">${itemTotal.toFixed(2)} USD</span>
+            </div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      container.innerHTML = html;
+      subtotalEl.innerText = subtotal.toFixed(2) + ' USD';
+    }
+
+    function checkout() {
+      if (bag.length === 0) {
+        alert("Your shopping bag is empty.");
+        return;
+      }
+      alert(`ZARA CLIENT CONCIERGE:\n\nThank you for shopping at ZARA US. This is a secure high-fidelity replica. Your order of ${bag.length} items has been simulated successfully!`);
+      bag = [];
+      updateBagUi();
+      closeBag();
+    }
+  </script>
+
+</body>
+</html>
