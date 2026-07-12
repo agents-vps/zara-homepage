@@ -8,7 +8,6 @@
   <!-- Font Integrations -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Zara uses stark clean grotesque sans-serif fonts, we will use Inter and Arial fallbacks -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS v4 CDN -->
@@ -34,15 +33,20 @@
       height: 100vh;
       width: 100%;
       scrollbar-width: none; /* Hide standard scrollbar */
+      position: relative;
     }
     .snap-container::-webkit-scrollbar {
       display: none; /* Hide Chrome scrollbar */
     }
+    
+    /* Sticky Overlapping Slides (Zara Scroll) */
     .snap-slide {
       scroll-snap-align: start;
       height: 100vh;
       width: 100%;
-      position: relative;
+      position: sticky;
+      top: 0;
+      overflow: hidden;
     }
 
     /* Standard Zara Upper Case tracking */
@@ -53,7 +57,7 @@
       letter-spacing: 0.2em;
     }
 
-    /* Custom Transitions */
+    /* Custom Transitions for draweres */
     .transition-drawer {
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -71,6 +75,52 @@
     .custom-scroll::-webkit-scrollbar-thumb {
       background: #e2e2e2;
       border-radius: 2px;
+    }
+
+    /* ==================== LAWS OF UX / FASHION WEB DESIGN MOTION RULES ==================== */
+    
+    /* Couture Fade: Elements slide up and fade in on viewport intersection */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-item.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Micro-zoom background Ken-Burns style transitions */
+    .bg-zoom-image {
+      transform: scale(1.08);
+      transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .bg-zoom-image.active {
+      transform: scale(1);
+    }
+
+    /* Sticky dimming layer: Underlying slide fades out slightly when covered */
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: black;
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .snap-slide.covered .slide-overlay {
+      opacity: 0.25; /* Dim covered slide for dramatic spatial layering */
+    }
+
+    /* Counter Pulse Bounce (Doherty Threshold) */
+    @keyframes counterBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.4); background-color: #000; color: #fff; }
+    }
+    .counter-pulse {
+      animation: counterBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
   </style>
 </head>
@@ -97,8 +147,7 @@
     </div>
 
     <!-- Utilities Right Block -->
-    <div class="flex items-center space-x-8 text-[11px] font-medium uppercase tracking-[0.15em]">
-      <!-- Search text trigger -->
+    <div class="flex items-center space-x-8 text-[11px] font-medium uppercase tracking-[0.15em] text-black">
       <button onclick="openSearch()" class="hover:border-b border-black pb-0.5 focus:outline-none transition-colors hidden md:block cursor-pointer">
         SEARCH
       </button>
@@ -106,7 +155,6 @@
       <a href="#" class="hover:border-b border-black pb-0.5 transition-colors hidden sm:block">LOG IN</a>
       <a href="#" class="hover:border-b border-black pb-0.5 transition-colors">HELP</a>
       
-      <!-- Shopping Bag trigger -->
       <button onclick="openBag()" class="hover:border-b border-black pb-0.5 focus:outline-none transition-colors relative cursor-pointer">
         BAG <span id="bag-count" class="font-bold ml-0.5">(0)</span>
       </button>
@@ -117,14 +165,15 @@
   <!-- ==================== MAIN SNAP-SCROLL CONTAINER (THE SLIDES) ==================== -->
   <div class="snap-container" id="snap-container">
     
-    <!-- Slide 1: WOMAN -->
-    <section class="snap-slide">
+    <!-- Slide 1: WOMAN (z-10) -->
+    <section class="snap-slide z-10" id="slide-woman">
+      <div class="slide-overlay"></div>
       <div class="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1920&q=80" alt="ZARA Woman" class="w-full h-full object-cover object-top">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1920&q=80" alt="ZARA Woman" class="w-full h-full object-cover object-top bg-zoom-image">
       </div>
       <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-white z-10 px-6">
-        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">WOMAN</h2>
-        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4 reveal-item">WOMAN</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em] reveal-item">
           <button onclick="openShopTheLook('woman')" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
           <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">NEW IN</a>
           <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">COATS & JACKETS</a>
@@ -132,14 +181,15 @@
       </div>
     </section>
 
-    <!-- Slide 2: MAN -->
-    <section class="snap-slide">
+    <!-- Slide 2: MAN (z-20 - Slides over Slide 1) -->
+    <section class="snap-slide z-20" id="slide-man">
+      <div class="slide-overlay"></div>
       <div class="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1920&q=80" alt="ZARA Man" class="w-full h-full object-cover">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1920&q=80" alt="ZARA Man" class="w-full h-full object-cover bg-zoom-image">
       </div>
       <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-white z-10 px-6">
-        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">MAN</h2>
-        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4 reveal-item">MAN</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em] reveal-item">
           <button onclick="openShopTheLook('man')" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
           <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">NEW IN</a>
           <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">LINEN SUITS</a>
@@ -147,14 +197,15 @@
       </div>
     </section>
 
-    <!-- Slide 3: BEAUTY -->
-    <section class="snap-slide">
+    <!-- Slide 3: BEAUTY (z-30) -->
+    <section class="snap-slide z-30" id="slide-beauty">
+      <div class="slide-overlay"></div>
       <div class="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1920&q=80" alt="ZARA Beauty" class="w-full h-full object-cover">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1920&q=80" alt="ZARA Beauty" class="w-full h-full object-cover bg-zoom-image">
       </div>
       <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-white z-10 px-6">
-        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">BEAUTY</h2>
-        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4 reveal-item">BEAUTY</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em] reveal-item">
           <button onclick="openShopTheLook('beauty')" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
           <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">FRAGRANCES</a>
           <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">THE EYE COLLECTIVE</a>
@@ -162,14 +213,15 @@
       </div>
     </section>
 
-    <!-- Slide 4: KIDS -->
-    <section class="snap-slide">
+    <!-- Slide 4: KIDS (z-40) -->
+    <section class="snap-slide z-40" id="slide-kids">
+      <div class="slide-overlay"></div>
       <div class="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=1920&q=80" alt="ZARA Kids" class="w-full h-full object-cover">
+        <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=1920&q=80" alt="ZARA Kids" class="w-full h-full object-cover bg-zoom-image">
       </div>
       <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-white z-10 px-6">
-        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">KIDS</h2>
-        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4 reveal-item">KIDS</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em] reveal-item">
           <button onclick="openShopTheLook('kids')" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
           <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">GIRL</a>
           <a href="#" class="border-b border-white hover:text-neutral-300 transition-colors pb-0.5">BOY</a>
@@ -177,14 +229,15 @@
       </div>
     </section>
 
-    <!-- Slide 5: ZARA HOME -->
-    <section class="snap-slide">
+    <!-- Slide 5: ZARA HOME (z-50) -->
+    <section class="snap-slide z-50" id="slide-home">
+      <div class="slide-overlay"></div>
       <div class="absolute inset-0">
-        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1920&q=80" alt="ZARA Home" class="w-full h-full object-cover">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1920&q=80" alt="ZARA Home" class="w-full h-full object-cover bg-zoom-image">
       </div>
       <div class="absolute inset-x-0 bottom-24 flex flex-col items-center text-center text-black z-10 px-6">
-        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4">ZARA HOME</h2>
-        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em]">
+        <h2 class="text-4xl md:text-5xl font-light uppercase tracking-[0.25em] mb-4 reveal-item">ZARA HOME</h2>
+        <div class="flex flex-wrap justify-center gap-6 text-[10px] md:text-[11px] font-medium uppercase tracking-[0.18em] reveal-item">
           <button onclick="openShopTheLook('home')" class="border-b border-black hover:text-neutral-600 transition-colors pb-0.5 cursor-pointer">SHOP THE LOOK</button>
           <a href="#" class="border-b border-black hover:text-neutral-600 transition-colors pb-0.5">NEW IN</a>
           <a href="#" class="border-b border-black hover:text-neutral-600 transition-colors pb-0.5">FURNITURE</a>
@@ -230,7 +283,7 @@
         <a href="#" class="block hover:text-neutral-600 text-red-600 font-medium">SALE</a>
       </nav>
 
-      <!-- Level 2 Submenus (Hidden by default, slide or fade in) -->
+      <!-- Level 2 Submenus -->
       
       <!-- Submenu Woman -->
       <div id="menu-sub-woman" class="hidden space-y-6 text-left">
@@ -338,7 +391,6 @@
       </div>
     </div>
 
-    <!-- Bottom note -->
     <div class="text-center text-[10px] text-neutral-400 uppercase tracking-widest">
       Zara Search Engine. Safe, Secure, Fast.
     </div>
@@ -503,7 +555,7 @@
             html += `
               <div class="flex gap-4 items-center bg-neutral-50 p-2 rounded-xs">
                 <img src="${p.img}" alt="${p.title}" class="w-10 h-14 object-cover">
-                <div class="flex-grow">
+                <div class="flex-grow flex-col text-left">
                   <h6 class="text-[10px] uppercase font-bold tracking-wider">${p.title}</h6>
                   <span class="text-[10px] text-neutral-400 mt-1 block">${p.price.toFixed(2)} USD</span>
                 </div>
@@ -567,7 +619,6 @@
     }
 
     function openShopTheLookForSingle(productId) {
-      // Find the item in our small DB
       let product = null;
       let catName = '';
       Object.keys(productsDb).forEach(cat => {
@@ -610,7 +661,6 @@
     }
 
     function selectSize(btn) {
-      // Clear sibling bold class
       const siblings = btn.parentNode.children;
       for (let s of siblings) {
         s.classList.remove('text-black');
@@ -645,13 +695,12 @@
       updateBagUi();
       closeShopTheLook();
       
-      // Doherty Pulse Feedback
       const countEl = document.getElementById('bag-count');
       countEl.classList.remove('counter-pulse');
       void countEl.offsetWidth; // Trigger reflow
       countEl.classList.add('counter-pulse');
 
-      setTimeout(openBag, 400); // Smoothly show the added bag
+      setTimeout(openBag, 400);
     }
 
     function removeFromBag(title) {
@@ -698,7 +747,7 @@
         subtotal += itemTotal;
 
         html += `
-          <div class="flex gap-4 items-center border-b border-neutral-100 pb-4 text-left">
+          <div class="flex gap-4 items-center border-b border-neutral-100 pb-4 text-left text-black">
             <div class="w-14 h-20 bg-neutral-100 overflow-hidden flex-shrink-0">
               <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover">
             </div>
@@ -734,6 +783,57 @@
       bag = [];
       updateBagUi();
       closeBag();
+    }
+
+    // ==================== LAWS OF UX / MOTION INTERSECTION OBSERVER ====================
+    document.addEventListener("DOMContentLoaded", () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Activate Couture Fade text reveal elements
+            entry.target.querySelectorAll(".reveal-item").forEach(el => {
+              el.classList.add('active');
+            });
+            // Activate Micro-zoom background image
+            const img = entry.target.querySelector(".bg-zoom-image");
+            if (img) img.classList.add('active');
+            
+            // Manage slide overlapping visual states (Add dimming to the slides below)
+            manageSlideDimming(entry.target.id);
+          } else {
+            // Reset state on exit so animations can re-fire smoothly
+            entry.target.querySelectorAll(".reveal-item").forEach(el => {
+              el.classList.remove('active');
+            });
+            const img = entry.target.querySelector(".bg-zoom-image");
+            if (img) img.classList.remove('active');
+          }
+        });
+      }, {
+        threshold: 0.5 // Trigger when 50% of the slide is locked in view
+      });
+
+      // Observe each snap slide
+      document.querySelectorAll(".snap-slide").forEach(sec => {
+        observer.observe(sec);
+      });
+    });
+
+    // Dimming logic for stacked layers on scroll up/down (improving spatial depth)
+    function manageSlideDimming(activeSlideId) {
+      const slides = ['slide-woman', 'slide-man', 'slide-beauty', 'slide-kids', 'slide-home'];
+      const activeIdx = slides.indexOf(activeSlideId);
+      
+      slides.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (idx < activeIdx) {
+            el.classList.add('covered'); // Dim slides below active slide
+          } else {
+            el.classList.remove('covered');
+          }
+        }
+      });
     }
   </script>
 
